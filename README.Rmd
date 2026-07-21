@@ -1,0 +1,108 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# coursebookr
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+The goal of coursebookr is to get a course out of your head and into a Quarto
+book quickly. You write an outline; coursebookr turns it into scaffolded
+chapters, so you can see the shape of the course before committing to any
+prose.
+
+## Installation
+
+You can install the development version of coursebookr from
+[GitHub](https://github.com/) with:
+
+``` r
+# install.packages("pak")
+pak::pak("njtierney/coursebookr")
+```
+
+## How it works
+
+Write a schedule as markdown. Each level-two heading is a chapter, and each
+bullet under it is a section:
+
+```{r}
+#| echo: false
+#| comment: ""
+schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+cat(head(readLines(schedule), 11), sep = "\n")
+```
+
+Then draft the book:
+
+```{r}
+#| eval: false
+library(coursebookr)
+draft_book("schedule.md")
+```
+
+Which writes one `.qmd` per chapter:
+
+```{r}
+#| echo: false
+library(coursebookr)
+book <- withr::local_tempdir()
+suppressMessages(draft_book(schedule, dir = book))
+cat(list.files(book), sep = "\n")
+```
+
+Each chapter arrives with its sections as headings, a duration, and a
+placeholder exercise per section, ready to be written over:
+
+```{r}
+#| echo: false
+#| comment: ""
+cat(head(readLines(file.path(book, "project-organisation.qmd")), 16), sep = "\n")
+```
+
+## Keeping `_quarto.yml` in step
+
+`chapters_yaml()` prints the chapter list in schedule order, so the book config
+follows the outline rather than being maintained by hand:
+
+```{r}
+#| comment: ""
+chapters_yaml(schedule)
+```
+
+## Drafting over time
+
+`draft_book()` skips chapters that already exist, so re-running it after adding
+a section to your schedule picks up only what's new and leaves your written
+chapters alone. Pass `overwrite = TRUE` to regenerate from scratch — which
+discards hand-written content, so it's for while the structure is still moving.
+
+## Customising the exercises
+
+The default exercise is a `TODO` placeholder in a "Your Turn" callout. Pass any
+function that returns markdown lines, or `NULL` for no exercises at all:
+
+```{r}
+#| comment: ""
+cat(
+  draft_chapter(
+    title = "Writing Functions",
+    bullets = "- Anatomy of a function",
+    exercise = function() callout("Write a function.", title = "Exercise", type = "tip")
+  ),
+  sep = "\n"
+)
+```
