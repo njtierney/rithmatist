@@ -30,10 +30,12 @@
 #'
 #' draft_slides(file.path(book, "project-organisation.qmd"), dir = slides)
 #' cat(readLines(file.path(slides, "project-organisation.qmd")), sep = "\n")
-draft_slides <- function(chapter,
-                         dir = "slides",
-                         skip = c("Overview", "Questions"),
-                         overwrite = FALSE) {
+draft_slides <- function(
+  chapter,
+  dir = "slides",
+  skip = c("Overview", "Questions"),
+  overwrite = FALSE
+) {
   blocks <- drop_sections(parse_qmd(chapter), skip)
   file <- file.path(dir, basename(chapter))
 
@@ -63,19 +65,23 @@ drop_sections <- function(blocks, skip) {
   dropping <- FALSE
   dropped_level <- NA_integer_
 
-  keep <- vapply(blocks, function(block) {
-    if (block$type == "heading") {
-      if (dropping && block$level <= dropped_level) {
-        dropping <<- FALSE
+  keep <- vapply(
+    blocks,
+    function(block) {
+      if (block$type == "heading") {
+        if (dropping && block$level <= dropped_level) {
+          dropping <<- FALSE
+        }
+        if (block$text %in% skip) {
+          dropping <<- TRUE
+          dropped_level <<- block$level
+          return(FALSE)
+        }
       }
-      if (block$text %in% skip) {
-        dropping <<- TRUE
-        dropped_level <<- block$level
-        return(FALSE)
-      }
-    }
-    !dropping
-  }, logical(1))
+      !dropping
+    },
+    logical(1)
+  )
 
   blocks[keep]
 }
@@ -94,9 +100,15 @@ slide_deck <- function(blocks, chapter) {
     paste0("  structure: ", structure_hash(chapter)),
     "---",
     "",
-    unlist(lapply(seq_along(blocks), function(i) {
-      slide_block(blocks[[i]], is_title = identical(blocks[[i]], headings[[1]]))
-    }), use.names = FALSE)
+    unlist(
+      lapply(seq_along(blocks), function(i) {
+        slide_block(
+          blocks[[i]],
+          is_title = identical(blocks[[i]], headings[[1]])
+        )
+      }),
+      use.names = FALSE
+    )
   )
 }
 
@@ -179,7 +191,11 @@ check_slides_sync <- function(book = ".", slides = "slides") {
   invisible(result)
 }
 
-sync_frame <- function(slides = character(), chapter = character(), status = character()) {
+sync_frame <- function(
+  slides = character(),
+  chapter = character(),
+  status = character()
+) {
   data.frame(
     slides = slides,
     chapter = chapter,
@@ -196,7 +212,11 @@ deck_metadata <- function(deck) {
 
   field <- function(key) {
     hit <- grep(paste0("^\\s+", key, ":\\s*"), header, value = TRUE)
-    if (length(hit) == 0) NA_character_ else trimws(sub(paste0("^\\s+", key, ":"), "", hit[1]))
+    if (length(hit) == 0) {
+      NA_character_
+    } else {
+      trimws(sub(paste0("^\\s+", key, ":"), "", hit[1]))
+    }
   }
 
   list(source = field("source"), structure = field("structure"))

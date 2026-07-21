@@ -4,7 +4,10 @@ test_that("draft_slides skips scaffolding sections by default", {
   schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
   suppressMessages(draft_book(schedule, dir = book))
 
-  suppressMessages(draft_slides(file.path(book, "project-organisation.qmd"), dir = slides))
+  suppressMessages(draft_slides(
+    file.path(book, "project-organisation.qmd"),
+    dir = slides
+  ))
   lines <- readLines(file.path(slides, "project-organisation.qmd"))
 
   expect_false("## Overview" %in% lines)

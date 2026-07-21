@@ -21,10 +21,12 @@
 #' path <- file.path(withr::local_tempdir(), "my-course")
 #' create_course_book(path, title = "My Course", open = FALSE)
 #' list.files(path, all.files = TRUE, no.. = TRUE)
-create_course_book <- function(path,
-                               title = NULL,
-                               author = NULL,
-                               open = rlang::is_interactive()) {
+create_course_book <- function(
+  path,
+  title = NULL,
+  author = NULL,
+  open = rlang::is_interactive()
+) {
   name <- basename(path)
   title <- title %||% name
   author <- author %||% "Your Name"
@@ -68,10 +70,12 @@ create_course_book <- function(path,
 #' path <- file.path(withr::local_tempdir(), "my-course-slides")
 #' create_course_slides(path, title = "My Course", open = FALSE)
 #' list.files(path)
-create_course_slides <- function(path,
-                                 title = NULL,
-                                 author = NULL,
-                                 open = rlang::is_interactive()) {
+create_course_slides <- function(
+  path,
+  title = NULL,
+  author = NULL,
+  open = rlang::is_interactive()
+) {
   name <- basename(path)
   title <- title %||% name
   author <- author %||% "Your Name"
@@ -117,11 +121,13 @@ create_course_slides <- function(path,
 #' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 #' create_course_exercises(path, schedule = schedule, open = FALSE)
 #' list.files(file.path(path, "exercises"))
-create_course_exercises <- function(path,
-                                    title = NULL,
-                                    author = NULL,
-                                    schedule = NULL,
-                                    open = rlang::is_interactive()) {
+create_course_exercises <- function(
+  path,
+  title = NULL,
+  author = NULL,
+  schedule = NULL,
+  open = rlang::is_interactive()
+) {
   name <- basename(path)
   title <- title %||% name
   author <- author %||% "Your Name"
@@ -325,7 +331,13 @@ exercises_readme <- function(title, name, author) {
     "Exercises for the course. Download them into your own machine with:",
     "",
     "``` r",
-    paste0('usethis::use_course("', tolower(gsub("[^A-Za-z]", "", author)), "/", name, '")'),
+    paste0(
+      'usethis::use_course("',
+      tolower(gsub("[^A-Za-z]", "", author)),
+      "/",
+      name,
+      '")'
+    ),
     "```",
     "",
     "This gives you a project with one directory per chapter, which you work",
@@ -364,7 +376,11 @@ course_description <- function(name, title, author) {
     "Version: 0.0.0.9000",
     "Authors@R: ",
     paste0(
-      '    person("', given, '", "', family, '", role = c("aut", "cre"))'
+      '    person("',
+      given,
+      '", "',
+      family,
+      '", role = c("aut", "cre"))'
     ),
     paste0("Description: Course materials for ", title, "."),
     "License: CC BY-NC-SA 4.0 + file LICENSE",

@@ -22,7 +22,14 @@ test_that("parse_qmd ignores prose", {
 })
 
 test_that("parse_qmd skips YAML front matter", {
-  path <- qmd_file(c("---", "title: Something", "format: html", "---", "", "# Real Title"))
+  path <- qmd_file(c(
+    "---",
+    "title: Something",
+    "format: html",
+    "---",
+    "",
+    "# Real Title"
+  ))
 
   blocks <- parse_qmd(path)
 
@@ -74,7 +81,13 @@ test_that("parse_qmd errors on a missing file", {
 
 test_that("structure_hash ignores prose changes", {
   before <- qmd_file(c("# Title", "", "Some prose.", "", "## Section"))
-  after <- qmd_file(c("# Title", "", "Completely different prose here.", "", "## Section"))
+  after <- qmd_file(c(
+    "# Title",
+    "",
+    "Completely different prose here.",
+    "",
+    "## Section"
+  ))
 
   expect_equal(structure_hash(before), structure_hash(after))
 })

@@ -17,7 +17,8 @@
 #' @export
 #'
 #' @examples
-#' draft_chapter("Writing Functions", c("- Anatomy of a function", "- Good design"))
+#' draft_chapter("Writing Functions", c("- Anatomy of a function", "- Good
+#' design"))
 #'
 #' # a chapter with no exercises
 #' draft_chapter("Wrap Up", "- Q & A", exercise = NULL)
@@ -72,7 +73,7 @@ draft_chapter <- function(title, bullets, duration = 15, exercise = your_turn) {
 #' @export
 #'
 #' @examples
-#' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
+#' schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
 #' book <- withr::local_tempdir()
 #' draft_book(schedule, dir = book)
 #' list.files(book)
@@ -121,17 +122,15 @@ draft_book <- function(
 #' @inheritParams parse_schedule
 #' @param index Include `index.qmd` as the first chapter? Quarto books expect
 #'   one, and it won't come from the schedule.
-#' @param quiet Suppress printing to the console and return the lines only.
-#'   Used by [use_chapters()], which writes them to a file instead.
 #'
 #' @return Invisibly, a character vector of YAML lines. Printed to the console
 #'   for copying into `_quarto.yml`.
 #' @export
 #'
 #' @examples
-#' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
+#' schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
 #' chapters_yaml(schedule)
-chapters_yaml <- function(path = "schedule.md", index = TRUE, quiet = FALSE) {
+chapters_yaml <- function(path = "schedule.md", index = TRUE) {
   slugs <- chapter_slugs(path)
   files <- paste0(slugs, ".qmd")
 
@@ -140,68 +139,7 @@ chapters_yaml <- function(path = "schedule.md", index = TRUE, quiet = FALSE) {
   }
 
   yaml <- c("  chapters:", paste0('    - "', files, '"'))
-
-  if (!quiet) {
-    cat(yaml, sep = "\n")
-    cat("\n")
-  }
-
+  cat(yaml, sep = "\n")
+  cat("\n")
   invisible(yaml)
-}
-
-#' Update `_quarto.yml` to list the schedule's chapters
-#'
-#' Rewrites the `chapters:` block of a Quarto book config so it matches the
-#' outline, in order. Without this, chapters drafted by [draft_book()] exist as
-#' files but are not part of the book — Quarto book projects ignore any file
-#' that is not listed in `chapters:`.
-#'
-#' Only the `chapters:` block is touched; the rest of the config is left alone.
-#'
-#' @inheritParams parse_schedule
-#' @param config Path to the Quarto book config.
-#' @param index Keep `index.qmd` as the first chapter?
-#'
-#' @return Invisibly, the path to the config.
-#' @export
-#'
-#' @examples
-#' book <- withr::local_tempdir()
-#' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
-#' create_course_book(book, open = FALSE)
-#' file.copy(schedule, file.path(book, "schedule.md"), overwrite = TRUE)
-#'
-#' use_chapters(file.path(book, "schedule.md"), file.path(book, "_quarto.yml"))
-use_chapters <- function(path = "schedule.md",
-                         config = "_quarto.yml",
-                         index = TRUE) {
-  if (!file.exists(config)) {
-    cli::cli_abort("Can't find a Quarto config at {.path {config}}.")
-  }
-
-  lines <- readLines(config, warn = FALSE)
-  start <- grep("^\\s*chapters:\\s*$", lines)
-
-  if (length(start) != 1) {
-    cli::cli_abort(c(
-      "Expected one {.code chapters:} block in {.path {config}}, found {length(start)}.",
-      i = "Add a {.code chapters:} line under {.code book:}, or fix the duplicates."
-    ))
-  }
-
-  # The block runs on while lines are list items, and ends at the first that
-  # is not.
-  rest <- seq(start + 1, length(lines))
-  items <- rest[cumsum(!grepl("^\\s*-\\s", lines[rest])) == 0]
-  end <- if (length(items) > 0) max(items) else start
-
-  chapters <- chapters_yaml(path, index = index, quiet = TRUE)
-  updated <- c(lines[seq_len(start - 1)], chapters, lines[-seq_len(end)])
-
-  writeLines(updated, config)
-  cli::cli_alert_success(
-    "Listed {length(chapters) - 1} chapter{?s} in {.path {config}}."
-  )
-
-  invisible(config)
 }

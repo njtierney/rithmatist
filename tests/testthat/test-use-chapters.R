@@ -94,7 +94,13 @@ test_that("use_chapters replaces a long existing list, not just one entry", {
 })
 
 test_that("use_chapters can drop the index", {
-  config <- local_config(c("book:", "  chapters:", "    - \"index.qmd\"", "", "format:"))
+  config <- local_config(c(
+    "book:",
+    "  chapters:",
+    "    - \"index.qmd\"",
+    "",
+    "format:"
+  ))
 
   suppressMessages(use_chapters(local_schedule(), config, index = FALSE))
 
@@ -102,12 +108,20 @@ test_that("use_chapters can drop the index", {
 })
 
 test_that("use_chapters errors informatively", {
-  expect_error(use_chapters(local_schedule(), "nope.yml"), "Can't find a Quarto config")
+  expect_error(
+    use_chapters(local_schedule(), "nope.yml"),
+    "Can't find a Quarto config"
+  )
 
   no_block <- local_config(c("project:", "  type: book"))
   expect_error(use_chapters(local_schedule(), no_block), "found 0")
 
-  two_blocks <- local_config(c("  chapters:", "    - \"a.qmd\"", "x:", "  chapters:"))
+  two_blocks <- local_config(c(
+    "  chapters:",
+    "    - \"a.qmd\"",
+    "x:",
+    "  chapters:"
+  ))
   expect_error(use_chapters(local_schedule(), two_blocks), "found 2")
 })
 

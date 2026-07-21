@@ -13,16 +13,31 @@ test_that("create_course_book writes the expected files", {
   expect_true(file.exists(file.path(path, "DESCRIPTION")))
   expect_true(file.exists(file.path(path, "LICENSE")))
   expect_true(file.exists(file.path(path, ".gitignore")))
-  expect_true(file.exists(file.path(path, ".github", "workflows", "quarto-publish.yml")))
+  expect_true(file.exists(file.path(
+    path,
+    ".github",
+    "workflows",
+    "quarto-publish.yml"
+  )))
 })
 
 test_that("create_course_book uses the title given", {
   path <- local_course("my-course")
 
-  suppressMessages(create_course_book(path, title = "R Best Practices", open = FALSE))
+  suppressMessages(create_course_book(
+    path,
+    title = "R Best Practices",
+    open = FALSE
+  ))
 
-  expect_true(any(grepl('title: "R Best Practices"', readLines(file.path(path, "_quarto.yml")))))
-  expect_true(any(grepl("Title: R Best Practices", readLines(file.path(path, "DESCRIPTION")))))
+  expect_true(any(grepl(
+    'title: "R Best Practices"',
+    readLines(file.path(path, "_quarto.yml"))
+  )))
+  expect_true(any(grepl(
+    "Title: R Best Practices",
+    readLines(file.path(path, "DESCRIPTION"))
+  )))
 })
 
 test_that("create_course_book falls back to the directory name", {
@@ -30,7 +45,10 @@ test_that("create_course_book falls back to the directory name", {
 
   suppressMessages(create_course_book(path, open = FALSE))
 
-  expect_true(any(grepl('title: "fallback-course"', readLines(file.path(path, "_quarto.yml")))))
+  expect_true(any(grepl(
+    'title: "fallback-course"',
+    readLines(file.path(path, "_quarto.yml"))
+  )))
 })
 
 test_that("create_course_book writes a book project, not a website", {
@@ -46,12 +64,19 @@ test_that("create_course_book writes a book project, not a website", {
 test_that("create_course_book licenses CC BY-NC-SA", {
   path <- local_course("my-course")
 
-  suppressMessages(create_course_book(path, author = "Nicholas Tierney", open = FALSE))
+  suppressMessages(create_course_book(
+    path,
+    author = "Nicholas Tierney",
+    open = FALSE
+  ))
   licence <- readLines(file.path(path, "LICENSE"))
 
   expect_true(any(grepl("CC BY-NC-SA 4.0", licence, fixed = TRUE)))
   expect_true(any(grepl("Nicholas Tierney", licence, fixed = TRUE)))
-  expect_true(any(grepl("License: CC BY-NC-SA 4.0", readLines(file.path(path, "DESCRIPTION")))))
+  expect_true(any(grepl(
+    "License: CC BY-NC-SA 4.0",
+    readLines(file.path(path, "DESCRIPTION"))
+  )))
 })
 
 test_that("the starter schedule is parseable by draft_book", {
@@ -70,8 +95,18 @@ test_that("the book workflow installs tinytex, the slides workflow does not", {
   suppressMessages(create_course_book(book, open = FALSE))
   suppressMessages(create_course_slides(slides, open = FALSE))
 
-  book_wf <- readLines(file.path(book, ".github", "workflows", "quarto-publish.yml"))
-  slides_wf <- readLines(file.path(slides, ".github", "workflows", "quarto-publish.yml"))
+  book_wf <- readLines(file.path(
+    book,
+    ".github",
+    "workflows",
+    "quarto-publish.yml"
+  ))
+  slides_wf <- readLines(file.path(
+    slides,
+    ".github",
+    "workflows",
+    "quarto-publish.yml"
+  ))
 
   expect_true(any(grepl("tinytex: true", book_wf)))
   expect_false(any(grepl("tinytex: true", slides_wf)))
@@ -91,7 +126,11 @@ test_that("create_course_exercises makes numbered directories from a schedule", 
   path <- local_course("my-exercises")
   schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 
-  suppressMessages(create_course_exercises(path, schedule = schedule, open = FALSE))
+  suppressMessages(create_course_exercises(
+    path,
+    schedule = schedule,
+    open = FALSE
+  ))
   dirs <- list.files(file.path(path, "exercises"))
 
   expect_equal(dirs[1], "01-project-organisation")
@@ -113,7 +152,11 @@ test_that("exercise numbering matches the book's chapter order", {
   exercises <- local_course("my-exercises")
   schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 
-  suppressMessages(create_course_exercises(exercises, schedule = schedule, open = FALSE))
+  suppressMessages(create_course_exercises(
+    exercises,
+    schedule = schedule,
+    open = FALSE
+  ))
 
   slugs <- chapter_slugs(schedule)
   dirs <- list.files(file.path(exercises, "exercises"))

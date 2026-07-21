@@ -9,7 +9,10 @@ test_that("draft_slides writes a revealjs deck", {
   book <- local_book()
   slides <- withr::local_tempdir()
 
-  suppressMessages(draft_slides(file.path(book, "project-organisation.qmd"), dir = slides))
+  suppressMessages(draft_slides(
+    file.path(book, "project-organisation.qmd"),
+    dir = slides
+  ))
   lines <- readLines(file.path(slides, "project-organisation.qmd"))
 
   expect_true("format: revealjs" %in% lines)
@@ -24,7 +27,11 @@ test_that("draft_slides records source and structure hash", {
   suppressMessages(draft_slides(chapter, dir = slides))
   lines <- readLines(file.path(slides, "project-organisation.qmd"))
 
-  expect_true(any(grepl("source: project-organisation.qmd", lines, fixed = TRUE)))
+  expect_true(any(grepl(
+    "source: project-organisation.qmd",
+    lines,
+    fixed = TRUE
+  )))
   expect_true(any(grepl(structure_hash(chapter), lines, fixed = TRUE)))
 })
 
@@ -32,7 +39,10 @@ test_that("draft_slides makes one slide per section and drops the chapter H1", {
   book <- local_book()
   slides <- withr::local_tempdir()
 
-  suppressMessages(draft_slides(file.path(book, "project-organisation.qmd"), dir = slides))
+  suppressMessages(draft_slides(
+    file.path(book, "project-organisation.qmd"),
+    dir = slides
+  ))
   lines <- readLines(file.path(slides, "project-organisation.qmd"))
 
   expect_true("## Common project structures" %in% lines)
@@ -89,7 +99,10 @@ test_that("draft_slides skips existing decks unless overwriting", {
 test_that("check_slides_sync reports ok for a fresh deck", {
   book <- local_book()
   slides <- withr::local_tempdir()
-  suppressMessages(draft_slides(file.path(book, "project-organisation.qmd"), dir = slides))
+  suppressMessages(draft_slides(
+    file.path(book, "project-organisation.qmd"),
+    dir = slides
+  ))
 
   result <- suppressMessages(check_slides_sync(book, slides))
 
@@ -136,7 +149,10 @@ test_that("check_slides_sync flags a deleted chapter", {
 test_that("check_slides_sync ignores decks it did not generate", {
   book <- local_book()
   slides <- withr::local_tempdir()
-  writeLines(c("---", "title: Hand rolled", "---", "", "## A slide"), file.path(slides, "manual.qmd"))
+  writeLines(
+    c("---", "title: Hand rolled", "---", "", "## A slide"),
+    file.path(slides, "manual.qmd")
+  )
 
   result <- suppressMessages(check_slides_sync(book, slides))
 

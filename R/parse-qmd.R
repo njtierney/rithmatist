@@ -28,7 +28,9 @@ parse_qmd <- function(path) {
   in_chunk <- FALSE
 
   for (i in seq_along(lines)) {
-    if (i < start) next
+    if (i < start) {
+      next
+    }
     line <- lines[i]
 
     # Fenced code. Only fences that open with `{` are executable chunks, but
@@ -44,21 +46,27 @@ parse_qmd <- function(path) {
       if (grepl("^\\s*```\\s*$", line)) {
         in_chunk <- FALSE
         if (grepl("^\\s*```+\\{", lines[chunk_start])) {
-          blocks <- c(blocks, list(list(
-            type = "chunk",
-            lines = lines[chunk_start:i]
-          )))
+          blocks <- c(
+            blocks,
+            list(list(
+              type = "chunk",
+              lines = lines[chunk_start:i]
+            ))
+          )
         }
       }
       next
     }
 
     if (grepl("^#{1,6} ", line)) {
-      blocks <- c(blocks, list(list(
-        type = "heading",
-        level = nchar(gsub("^(#+).*$", "\\1", line)),
-        text = sub("^#+\\s*", "", line)
-      )))
+      blocks <- c(
+        blocks,
+        list(list(
+          type = "heading",
+          level = nchar(gsub("^(#+).*$", "\\1", line)),
+          text = sub("^#+\\s*", "", line)
+        ))
+      )
     }
   }
 
