@@ -1,6 +1,6 @@
 # Keeping a course book and its slides in sync
 
-Research summary, 2026-07-21. Compiled to inform whether and how `coursebookr`
+Research summary, 2026-07-21. Compiled to inform whether and how `rithmatist`
 should generate teaching slides from a course book.
 
 **Decisions taken off the back of this research** are recorded in
@@ -311,7 +311,7 @@ Relevant issues:
   > to an experienced persons brain
 
   Solutions ship publicly. Convenient: no instructor/learner render split
-  needed. But `coursebookr` currently has no representation for a solution at
+  needed. But `rithmatist` currently has no representation for a solution at
   all.
 - **#25** — "Make easy PDF export of all courses". Requires `type: book`, and so
   would have conflicted with the `type: website` approach in §1. Separate repos

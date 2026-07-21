@@ -21,6 +21,6 @@ Emits the \verb{chapters:} entries for a Quarto book, in schedule order, so the
 book config can be kept in step with the outline rather than by hand.
 }
 \examples{
-schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 chapters_yaml(schedule)
 }

@@ -18,6 +18,6 @@ Useful for cross-referencing chapters or checking a \verb{_quarto.yml} against
 the schedule.
 }
 \examples{
-schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 chapter_slugs(schedule)
 }

@@ -39,7 +39,7 @@ Existing files are skipped unless \code{overwrite = TRUE}. Regenerating with
 reach for it while the structure is still settling, not after.
 }
 \examples{
-schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 book <- withr::local_tempdir()
 draft_book(schedule, dir = book)
 list.files(book)

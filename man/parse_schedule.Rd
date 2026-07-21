@@ -23,7 +23,7 @@ chapter's sections. Bullets indented by two or more spaces are treated as
 sub-points and are nested one heading level deeper.
 }
 \examples{
-schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 sections <- parse_schedule(schedule)
 length(sections)
 sections[[1]]$title

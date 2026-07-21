@@ -1,13 +1,13 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# coursebookr
+# rithmatist
 
 <!-- badges: start -->
 
 <!-- badges: end -->
 
-The goal of coursebookr is to get a course out of your head and into a
+The goal of rithmatist is to get a course out of your head and into a
 Quarto book quickly.
 
 This was developed using claude, specifically to help me with turning my
@@ -17,14 +17,21 @@ using the teaching practices that I tend to use.
 I did not develop this for others to use really, so it might not be
 exactly what you are after.
 
+## The name
+
+A [Rithmatist](https://en.wikipedia.org/wiki/Rithmatist_(series)) draws
+chalk figures that come alive and act on their behalf. Which is roughly
+what a scaffolder does — you sketch an outline, and the drawing does the
+work.
+
 ## Installation
 
-You can install the development version of coursebookr from
+You can install the development version of rithmatist from
 [GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("pak")
-pak::pak("njtierney/coursebookr")
+pak::pak("njtierney/rithmatist")
 ```
 
 ## How it works
@@ -46,7 +53,7 @@ each bullet under it is a section:
 Then draft the book:
 
 ``` r
-library(coursebookr)
+library(rithmatist)
 draft_book("schedule.md")
 ```
 

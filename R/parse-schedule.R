@@ -15,7 +15,7 @@
 #' @export
 #'
 #' @examples
-#' schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+#' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 #' sections <- parse_schedule(schedule)
 #' length(sections)
 #' sections[[1]]$title
@@ -64,7 +64,7 @@ parse_schedule <- function(path = "schedule.md") {
 #' @export
 #'
 #' @examples
-#' schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+#' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 #' chapter_slugs(schedule)
 chapter_slugs <- function(path = "schedule.md") {
   vapply(

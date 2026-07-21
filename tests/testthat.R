@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(coursebookr)
+library(rithmatist)
 
-test_check("coursebookr")
+test_check("rithmatist")

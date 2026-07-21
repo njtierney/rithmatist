@@ -23,5 +23,6 @@ lines around the body so that markdown inside it parses correctly.
 }
 \examples{
 cat(callout("1. Render this document to HTML."), sep = "\n")
-cat(callout("Check your R version.", title = "Before you start", type = "warning"), sep = "\n")
+cat(callout("Check your R version.", title = "Before you start", type =
+"warning"), sep = "\n")
 }

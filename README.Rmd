@@ -14,26 +14,32 @@ knitr::opts_chunk$set(
 )
 ```
 
-# coursebookr
+# rithmatist
 
 <!-- badges: start -->
 <!-- badges: end -->
 
-The goal of coursebookr is to get a course out of your head and into a Quarto
+The goal of rithmatist is to get a course out of your head and into a Quarto
 book quickly. 
 
 This was developed using claude, specifically to help me with turning my courses into structured books based on a specific outline that I have, using the teaching practices that I tend to use.
 
 I did not develop this for others to use really, so it might not be exactly what you are after.
 
+## The name
+
+A [Rithmatist](https://en.wikipedia.org/wiki/Rithmatist_(series)) draws chalk
+figures that come alive and act on their behalf. Which is roughly what a
+scaffolder does — you sketch an outline, and the drawing does the work.
+
 ## Installation
 
-You can install the development version of coursebookr from
+You can install the development version of rithmatist from
 [GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("pak")
-pak::pak("njtierney/coursebookr")
+pak::pak("njtierney/rithmatist")
 ```
 
 ## How it works
@@ -44,7 +50,7 @@ bullet under it is a section:
 ```{r}
 #| echo: false
 #| comment: ""
-schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 cat(head(readLines(schedule), 11), sep = "\n")
 ```
 
@@ -52,7 +58,7 @@ Then draft the book:
 
 ```{r}
 #| eval: false
-library(coursebookr)
+library(rithmatist)
 draft_book("schedule.md")
 ```
 
@@ -60,7 +66,7 @@ Which writes one `.qmd` per chapter:
 
 ```{r}
 #| echo: false
-library(coursebookr)
+library(rithmatist)
 book <- withr::local_tempdir()
 suppressMessages(draft_book(schedule, dir = book))
 cat(list.files(book), sep = "\n")

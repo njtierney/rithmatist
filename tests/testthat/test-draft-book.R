@@ -57,7 +57,7 @@ test_that("draft_chapter accepts a custom exercise", {
 
 test_that("draft_book writes one file per chapter", {
   dir <- withr::local_tempdir()
-  schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+  schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 
   draft_book(schedule, dir = dir)
 
@@ -69,7 +69,7 @@ test_that("draft_book writes one file per chapter", {
 
 test_that("draft_book skips existing files by default", {
   dir <- withr::local_tempdir()
-  schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+  schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
   draft_book(schedule, dir = dir)
 
   first <- file.path(dir, paste0(chapter_slugs(schedule)[1], ".qmd"))
@@ -82,7 +82,7 @@ test_that("draft_book skips existing files by default", {
 
 test_that("draft_book overwrites when asked", {
   dir <- withr::local_tempdir()
-  schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+  schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
   draft_book(schedule, dir = dir)
 
   first <- file.path(dir, paste0(chapter_slugs(schedule)[1], ".qmd"))
@@ -96,7 +96,7 @@ test_that("draft_book overwrites when asked", {
 test_that("draft_book creates a missing directory", {
   parent <- withr::local_tempdir()
   dir <- file.path(parent, "book")
-  schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+  schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 
   draft_book(schedule, dir = dir)
 
@@ -118,7 +118,7 @@ test_that("callout rejects unknown types", {
 })
 
 test_that("chapters_yaml lists chapters in order", {
-  schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+  schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 
   yaml <- chapters_yaml(schedule)
 
@@ -128,7 +128,7 @@ test_that("chapters_yaml lists chapters in order", {
 })
 
 test_that("chapters_yaml can omit the index", {
-  schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+  schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 
   yaml <- chapters_yaml(schedule, index = FALSE)
 

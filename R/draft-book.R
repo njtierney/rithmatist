@@ -72,7 +72,7 @@ draft_chapter <- function(title, bullets, duration = 15, exercise = your_turn) {
 #' @export
 #'
 #' @examples
-#' schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+#' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 #' book <- withr::local_tempdir()
 #' draft_book(schedule, dir = book)
 #' list.files(book)
@@ -127,7 +127,7 @@ draft_book <- function(
 #' @export
 #'
 #' @examples
-#' schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
+#' schedule <- system.file("extdata", "schedule.md", package = "rithmatist")
 #' chapters_yaml(schedule)
 chapters_yaml <- function(path = "schedule.md", index = TRUE) {
   slugs <- chapter_slugs(path)
