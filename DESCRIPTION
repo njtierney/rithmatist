@@ -18,5 +18,5 @@ Suggests:
     testthat (>= 3.0.0),
     withr
 Config/testthat/edition: 3
-URL: https://github.com/njtierney/rithmatist
+URL: https://github.com/njtierney/rithmatist, https://njtierney.github.io/rithmatist/
 BugReports: https://github.com/njtierney/rithmatist/issues
