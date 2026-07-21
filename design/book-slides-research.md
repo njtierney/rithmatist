@@ -351,13 +351,58 @@ be an explicitly-invoked, review-before-accept, one-shot draft — never in the
 render path, since an LLM step is not invertible and a regex is. Recorded as an
 open question, not a planned feature.
 
-**Unresolved: exercises as callouts or as objects.** `your_turn()` currently
-returns a static callout. teachr #23 and #13 point at exercises as structured
-objects with solutions and checks. A callout string can be copied into a deck;
-only a structured exercise can be *rendered differently* per target — full
-prompt in the book, terse prompt on the slide. This is cheaper to decide before
-slide support ships than to retrofit after. See also the solutions gap (#4) and
-the difficulty/extension gap (#9).
+**Exercises stay as callouts.** Resolved 2026-07-21. The argument for structured
+exercise objects (teachr #23, #13) was that only they can be *rendered
+differently* per target — full prompt in the book, terse prompt on the slide.
+That argument dissolved once slides became structure-only with hand-written
+text: if the slide's exercise text is written by hand anyway, per-target
+rendering buys nothing.
+
+Machine-readable difficulty (teachr #9) was considered and deferred: no concrete
+consumer exists for the metadata yet, and an attribute every exercise must carry
+is a real cost paid against a speculative benefit. Nothing is foreclosed — a
+Quarto callout can carry attributes without becoming an R object:
+
+```markdown
+::: {.callout-note title="Your Turn" difficulty="simple" minutes="5"}
+```
+
+so difficulty can be added later, additively, with existing exercises remaining
+valid. Revisit when something would actually consume it. Candidates considered:
+per-chapter timing estimates checked against the Overview duration, a
+course-wide difficulty gradient report, and filtering exercises into variant
+outputs.
+
+**Quizzes are solved upstream; do not implement.** ideas#159 (2019) designed a
+learnr-style `quiz()` / `question()` / `answer()` DSL because nothing suitable
+existed. That is no longer true:
+
+- [webexercises](https://github.com/PsyTeachR/webexercises) (CRAN) — MCQ,
+  fill-in-blanks and hidden solutions as **static HTML with no server**. Closest
+  fit for a Quarto book.
+- [quarto-live](https://github.com/r-wasm/quarto-live) (r-wasm) — WebAssembly
+  runnable and checkable exercises for R and Python in Quarto, no server.
+- [learnr](https://cran.r-project.org/package=learnr) (CRAN) — the original
+  `quiz()` API, but requires a Shiny runtime and so does not suit a static book.
+- [exams](http://www.r-exams.org/) (CRAN) — one definition, many formats;
+  heavyweight and exam-oriented.
+
+At most, scaffold *into* `webexercises` or `quarto-live` syntax.
+
+**Exercises stay in their own repository, not folded into the book.** Existing
+practice (e.g. [qmd4sci-exercises](https://github.com/njtierney/qmd4sci-exercises))
+ships numbered exercise directories — `exercises/01-qmd-example`,
+`02-qmd-figures-chunks` — delivered to students via `usethis::use_course()`.
+That is a *working environment*: a local project with data and editable files. A
+book chapter cannot be one. The book states the task and points at the exercise
+directory; the exercises repo holds the files. Same "link, don't sync" pattern
+as §3.
+
+**Consequence: the spine spans three repositories, not two.** Book, slides and
+exercises all share one numbered chapter spine. The package's job is therefore
+better described as *maintaining a consistent chapter spine across several
+repositories* than as scaffolding a book — which is why the original name
+`coursebookr` was wrong in concept, not merely in scope.
 
 ---
 
