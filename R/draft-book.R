@@ -21,10 +21,7 @@
 #'
 #' # a chapter with no exercises
 #' draft_chapter("Wrap Up", "- Q & A", exercise = NULL)
-draft_chapter <- function(title,
-                          bullets,
-                          duration = 15,
-                          exercise = your_turn) {
+draft_chapter <- function(title, bullets, duration = 15, exercise = your_turn) {
   # A bullet indented by two or more spaces is a sub-point of the one above it,
   # so it drops a heading level.
   depth <- nchar(sub("- .*$", "", bullets)) %/% 2
@@ -79,11 +76,13 @@ draft_chapter <- function(title,
 #' book <- withr::local_tempdir()
 #' draft_book(schedule, dir = book)
 #' list.files(book)
-draft_book <- function(path = "schedule.md",
-                       dir = ".",
-                       duration = 15,
-                       exercise = your_turn,
-                       overwrite = FALSE) {
+draft_book <- function(
+  path = "schedule.md",
+  dir = ".",
+  duration = 15,
+  exercise = your_turn,
+  overwrite = FALSE
+) {
   sections <- parse_schedule(path)
 
   if (!dir.exists(dir)) {

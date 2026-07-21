@@ -28,10 +28,13 @@ parse_schedule <- function(path = "schedule.md") {
   starts <- grep("^## ", lines)
 
   if (length(starts) == 0) {
-    cli::cli_abort(c(
-      "No {.code ##} headings found in {.path {path}}.",
-      i = "Each chapter is a level-two heading, e.g. {.code ## Project Organisation}."
-    ))
+    cli::cli_abort(
+      message = c(
+        "No {.code ##} headings found in {.path {path}}.",
+        i = "Each chapter is a level-two heading, e.g. \\
+        {.code ## Project Organisation}."
+      )
+    )
   }
 
   ends <- c(starts[-1] - 1, length(lines))
@@ -64,5 +67,9 @@ parse_schedule <- function(path = "schedule.md") {
 #' schedule <- system.file("extdata", "schedule.md", package = "coursebookr")
 #' chapter_slugs(schedule)
 chapter_slugs <- function(path = "schedule.md") {
-  vapply(parse_schedule(path), function(section) slugify(section$title), character(1))
+  vapply(
+    parse_schedule(path),
+    function(section) slugify(section$title),
+    character(1)
+  )
 }

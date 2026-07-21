@@ -1,5 +1,9 @@
 test_that("draft_chapter builds title, overview, and questions", {
-  lines <- draft_chapter("Writing Functions", "- Anatomy of a function", duration = 20)
+  lines <- draft_chapter(
+    "Writing Functions",
+    "- Anatomy of a function",
+    duration = 20
+  )
 
   expect_equal(lines[1], "# Writing Functions")
   expect_true("## Overview" %in% lines)
@@ -15,7 +19,10 @@ test_that("draft_chapter promotes bullets to headings", {
 })
 
 test_that("draft_chapter nests indented bullets one level deeper", {
-  lines <- draft_chapter("Chapter", c("- Parent", "  - Child", "    - Grandchild"))
+  lines <- draft_chapter(
+    "Chapter",
+    c("- Parent", "  - Child", "    - Grandchild")
+  )
 
   expect_true("## Parent" %in% lines)
   expect_true("### Child" %in% lines)

@@ -13,7 +13,8 @@
 #'
 #' @examples
 #' cat(callout("1. Render this document to HTML."), sep = "\n")
-#' cat(callout("Check your R version.", title = "Before you start", type = "warning"), sep = "\n")
+#' cat(callout("Check your R version.", title = "Before you start", type =
+#' "warning"), sep = "\n")
 callout <- function(body, title = "Your Turn", type = "note") {
   type <- match.arg(type, c("note", "tip", "warning", "caution", "important"))
 

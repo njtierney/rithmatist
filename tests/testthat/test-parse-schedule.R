@@ -33,7 +33,12 @@ test_that("parse_schedule keeps indentation on nested bullets", {
 })
 
 test_that("parse_schedule ignores the level-one title", {
-  path <- schedule_file(c("# Schedule", "- not a chapter bullet", "## Real Chapter", "- yes"))
+  path <- schedule_file(c(
+    "# Schedule",
+    "- not a chapter bullet",
+    "## Real Chapter",
+    "- yes"
+  ))
 
   sections <- parse_schedule(path)
 

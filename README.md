@@ -8,9 +8,14 @@
 <!-- badges: end -->
 
 The goal of coursebookr is to get a course out of your head and into a
-Quarto book quickly. You write an outline; coursebookr turns it into
-scaffolded chapters, so you can see the shape of the course before
-committing to any prose.
+Quarto book quickly.
+
+This was developed using claude, specifically to help me with turning my
+courses into structured books based on a specific outline that I have,
+using the teaching practices that I tend to use.
+
+I did not develop this for others to use really, so it might not be
+exactly what you are after.
 
 ## Installation
 
