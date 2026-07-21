@@ -4,13 +4,16 @@
 \alias{chapters_yaml}
 \title{Build the chapter list for \verb{_quarto.yml}}
 \usage{
-chapters_yaml(path = "schedule.md", index = TRUE)
+chapters_yaml(path = "schedule.md", index = TRUE, quiet = FALSE)
 }
 \arguments{
 \item{path}{Path to a markdown outline. Defaults to \code{"schedule.md"}.}
 
 \item{index}{Include \code{index.qmd} as the first chapter? Quarto books expect
 one, and it won't come from the schedule.}
+
+\item{quiet}{Suppress printing to the console and return the lines only.
+Used by \code{\link[=use_chapters]{use_chapters()}}, which writes them to a file instead.}
 }
 \value{
 Invisibly, a character vector of YAML lines. Printed to the console

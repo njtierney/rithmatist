@@ -4,12 +4,21 @@
 \alias{draft_slides}
 \title{Draft a slide deck from a chapter}
 \usage{
-draft_slides(chapter, dir = "slides", overwrite = FALSE)
+draft_slides(
+  chapter,
+  dir = "slides",
+  skip = c("Overview", "Questions"),
+  overwrite = FALSE
+)
 }
 \arguments{
 \item{chapter}{Path to a chapter \code{.qmd}.}
 
 \item{dir}{Directory to write the deck into. Created if it doesn't exist.}
+
+\item{skip}{Section headings to leave out of the deck. Defaults to the
+scaffolding sections \code{\link[=draft_book]{draft_book()}} writes, which are there to organise
+the chapter rather than to be presented.}
 
 \item{overwrite}{Overwrite an existing deck? Defaults to \code{FALSE}, which
 skips it and leaves hand-written slide content untouched.}

@@ -13,6 +13,9 @@
 #'
 #' @param chapter Path to a chapter `.qmd`.
 #' @param dir Directory to write the deck into. Created if it doesn't exist.
+#' @param skip Section headings to leave out of the deck. Defaults to the
+#'   scaffolding sections [draft_book()] writes, which are there to organise
+#'   the chapter rather than to be presented.
 #' @param overwrite Overwrite an existing deck? Defaults to `FALSE`, which
 #'   skips it and leaves hand-written slide content untouched.
 #'
@@ -27,8 +30,11 @@
 #'
 #' draft_slides(file.path(book, "project-organisation.qmd"), dir = slides)
 #' cat(readLines(file.path(slides, "project-organisation.qmd")), sep = "\n")
-draft_slides <- function(chapter, dir = "slides", overwrite = FALSE) {
-  blocks <- parse_qmd(chapter)
+draft_slides <- function(chapter,
+                         dir = "slides",
+                         skip = c("Overview", "Questions"),
+                         overwrite = FALSE) {
+  blocks <- drop_sections(parse_qmd(chapter), skip)
   file <- file.path(dir, basename(chapter))
 
   if (file.exists(file) && !overwrite) {
@@ -45,6 +51,33 @@ draft_slides <- function(chapter, dir = "slides", overwrite = FALSE) {
   cli::cli_alert_success("Wrote {.path {file}}.")
 
   invisible(file)
+}
+
+# Drop skipped sections, along with any blocks belonging to them. A section
+# runs until the next heading at the same level or shallower.
+drop_sections <- function(blocks, skip) {
+  if (length(skip) == 0) {
+    return(blocks)
+  }
+
+  dropping <- FALSE
+  dropped_level <- NA_integer_
+
+  keep <- vapply(blocks, function(block) {
+    if (block$type == "heading") {
+      if (dropping && block$level <= dropped_level) {
+        dropping <<- FALSE
+      }
+      if (block$text %in% skip) {
+        dropping <<- TRUE
+        dropped_level <<- block$level
+        return(FALSE)
+      }
+    }
+    !dropping
+  }, logical(1))
+
+  blocks[keep]
 }
 
 # Assemble deck markdown from a chapter's structural blocks.
